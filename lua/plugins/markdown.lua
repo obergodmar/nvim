@@ -1,12 +1,13 @@
 ---@type LazySpec
 local P = {
-  'obergodmar/markdown-preview.nvim',
-  cmd = { 'MarkdownPreviewToggle', 'MarkdownPreview', 'MarkdownPreviewStop' },
-  build = 'cd app && yarn install',
-  init = function()
-    vim.g.mkdp_filetypes = { 'markdown' }
-  end,
+  'MeanderingProgrammer/render-markdown.nvim',
+  version = 'v8.15.0',
+  dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-tree/nvim-web-devicons' },
+  cmd = { 'RenderMarkdown' },
   ft = { 'markdown' },
+  opts = {
+    latex = { enabled = false },
+  },
 }
 
 return P

@@ -5,10 +5,10 @@ return {
     init = function()
       vim.g.diffs = {
         integrations = {
-          fugitive = true,
-          neogit = true,
-          neojj = true,
-          gitsigns = true,
+          'fugitive',
+          'neogit',
+          'neojj',
+          'gitsigns',
         },
       }
     end,
