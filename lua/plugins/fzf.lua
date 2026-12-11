@@ -1,5 +1,40 @@
 local keys = require('helpers.search-keys')
 
+local focus_group
+
+local hide_on_focus_leave = function(event)
+  local picker_win = event.winid
+  focus_group = vim.api.nvim_create_augroup('FzfLuaHideOnFocusLeave', { clear = true })
+
+  vim.api.nvim_create_autocmd('WinEnter', {
+    group = focus_group,
+    callback = function()
+      vim.schedule(function()
+        if not vim.api.nvim_win_is_valid(picker_win) then
+          return
+        end
+
+        local current_win = vim.api.nvim_get_current_win()
+        if current_win == picker_win or vim.w[current_win].fzf_lua_preview then
+          return
+        end
+
+        require('fzf-lua').hide()
+
+        if vim.api.nvim_win_is_valid(current_win) then
+          vim.api.nvim_set_current_win(current_win)
+        end
+      end)
+    end,
+  })
+end
+
+local clear_focus_handler = function()
+  if focus_group then
+    vim.api.nvim_clear_autocmds({ group = focus_group })
+  end
+end
+
 local get_project_root = function()
   local root = vim.fn.systemlist({ 'git', 'rev-parse', '--show-toplevel' })[1]
   if vim.v.shell_error == 0 and root and root ~= '' then
@@ -31,6 +66,8 @@ local P = {
     'fzf-native',
     fzf_colors = true,
     winopts = {
+      on_create = hide_on_focus_leave,
+      on_close = clear_focus_handler,
       fullscreen = false,
       border = 'rounded',
       preview = {
