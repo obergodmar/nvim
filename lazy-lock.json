@@ -26,7 +26,7 @@
   "oil.nvim": { "branch": "master", "commit": "b01b38ee78db96404c139f6c8f50a44be55fe66e" },
   "plenary.nvim": { "branch": "master", "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },
   "promise-async": { "branch": "main", "commit": "119e8961014c9bfaf1487bf3c2a393d254f337e2" },
-  "quickselect.nvim": { "branch": "main", "commit": "3e98669803f37957ebc1092eb17a6ec2393127cb" },
+  "quickselect.nvim": { "branch": "main", "commit": "53c16e483b411160778d7bf99fbf90c24b7b1933" },
   "render-markdown.nvim": { "branch": "main", "commit": "b3d6a251f7755a7095e637db387e2b8eb6964ca7" },
   "statuscol.nvim": { "branch": "main", "commit": "887b8a03ea3804628505c9002fd07bd06a3db2e0" },
   "telescope-coc.nvim": { "branch": "master", "commit": "6b786487d7c4eaf39d54813964fc00236930cf73" },
