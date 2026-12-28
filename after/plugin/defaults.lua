@@ -89,7 +89,7 @@ opt.foldtext = ''
 
 vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 
-opt.sessionoptions = 'blank,buffers,curdir,tabpages,winsize,winpos'
+opt.sessionoptions = 'blank,buffers,curdir,tabpages,winsize,winpos,localoptions'
 
 if vim.env.SSH_CONNECTION then
   vim.g.clipboard = {

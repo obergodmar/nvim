@@ -18,7 +18,7 @@ end
 
 ---@return string
 function M.get_shell()
-  local pwsh = 'pwsh.exe -nologo -WorkingDirectory "' .. vim.loop.cwd() .. '"'
+  local pwsh = 'pwsh.exe -nologo -WorkingDirectory "' .. vim.uv.cwd() .. '"'
 
   if M.is_win() then
     return vim.fn.executable('pwsh') and pwsh or 'powershell.exe'

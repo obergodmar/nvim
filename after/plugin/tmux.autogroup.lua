@@ -1,4 +1,4 @@
-local uv = vim.loop
+local uv = vim.uv
 local utils = require('helpers.utils')
 
 vim.api.nvim_create_autocmd('VimEnter', {
